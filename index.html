@@ -24,6 +24,20 @@ section{padding:115px 0}.section-head{display:flex;justify-content:space-between
 .contact-box{border:1px solid #9a83ff40;border-radius:23px;padding:48px;background:radial-gradient(ellipse at 85% 20%,#6652b52b,transparent 40%),linear-gradient(135deg,#151b2d,#101522);display:grid;grid-template-columns:1fr .8fr;gap:50px}.contact-box h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.06em;line-height:1.12;margin:16px 0}.contact-box p{color:#a0acc0;line-height:1.8;font-size:14px}.contact-form{display:grid;gap:12px}.contact-form input,.contact-form textarea{width:100%;background:#0b111e;border:1px solid var(--line);border-radius:10px;padding:14px;color:white;font:13px Manrope;outline:none;resize:vertical}.contact-form input:focus,.contact-form textarea:focus{border-color:#9b87ff}.contact-form button{width:100%}.form-note{font-size:11px;color:#8e9bb1;line-height:1.6}
 footer{padding:30px 0;border-top:1px solid var(--line);color:#8591a7;font-size:11px}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}.socials{display:flex;gap:17px}.socials a:hover{color:#c0b3ff}
 .reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}.scrolltop{position:fixed;right:23px;bottom:23px;width:43px;height:43px;border:1px solid #9a83ff66;background:#171d30;color:white;border-radius:13px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:10}.scrolltop.show{opacity:1;pointer-events:auto}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.price-card{position:relative;padding:25px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#141b2b,#0e1420);transition:.3s;overflow:hidden}
+.price-card:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:2px;background:linear-gradient(90deg,#9a83ff,#68e0d0);opacity:.7}
+.price-card:hover{transform:translateY(-6px);border-color:#9b86ff77;box-shadow:0 18px 45px #0005}
+.price-code{font:11px "DM Mono",monospace;color:#9a83ff;letter-spacing:.08em}
+.price-card h3{font-size:16px;margin:17px 0 12px;line-height:1.45}
+.price-value{font-size:29px;font-weight:800;letter-spacing:-.04em}
+.price-card p{color:#9ba7bc;font-size:12px;line-height:1.75;margin:12px 0 0}
+.pricing-note{margin-top:24px;padding:22px;border:1px solid #9a83ff35;border-radius:15px;background:#141a29;color:#aab5c9;font-size:13px;line-height:1.8}
+.pricing-note strong{color:#e8eaff}
+@media(max-width:850px){.pricing-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.pricing-grid{grid-template-columns:1fr}}
+
 @media(max-width:850px){.navlinks{display:none}.menu-btn{display:block}.nav-cta{margin-left:auto;margin-right:10px}.hero{grid-template-columns:1fr;padding-top:140px;gap:15px}.hero-visual{min-height:390px}.services,.projects{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr;gap:28px}.about-art{min-height:260px}.contact-box{grid-template-columns:1fr;gap:25px}.section-head{align-items:start;flex-direction:column}}
 @media(max-width:560px){.wrap{width:min(100% - 30px,1160px)}header{height:70px}.nav-cta{padding:10px 12px;font-size:11px}.hero{min-height:auto;padding:125px 0 65px}.hero h1{font-size:45px}.hero p{font-size:14px}.hero-visual{min-height:330px}.code{font-size:10px;padding:17px 13px}.side-tag{left:-4px;top:38px}.floating-card{right:-3px;bottom:15px}.orb{width:270px;height:270px}.stats{grid-template-columns:repeat(2,1fr);gap:20px}.stat{padding:0 12px;border:0}.stat:nth-child(odd){padding-left:0}.stat b{font-size:23px}section{padding:78px 0}.services,.projects,.skills-grid{grid-template-columns:1fr}.section-head{margin-bottom:28px}.contact-box{padding:27px 20px}.timeline-item{grid-template-columns:1fr;gap:8px}.footer-row{align-items:flex-start;flex-direction:column}.project-preview{height:170px}}
 </style>
@@ -31,7 +45,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:#8591a7;font-size:1
 <body>
 <header id="header"><div class="wrap nav">
 <a class="brand" href="#home"><span class="brand-icon">&lt;/&gt;</span><span>DEV<span>FOLIO</span></span></a>
-<nav class="navlinks" id="navlinks"><a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#skills">Навыки</a><a href="#projects">Проекты</a><a href="#experience">Опыт</a></nav>
+<nav class="navlinks" id="navlinks"><a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#skills">Навыки</a><a href="#projects">Проекты</a><a href="#pricing">Тарифы</a><a href="#experience">Опыт</a></nav>
 <a class="nav-cta" href="#contact">Обсудить проект ↗</a><button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
 </div></header>
 <main>
@@ -62,6 +76,22 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:#8591a7;font-size:1
 <article class="project reveal" data-type="software"><div class="project-preview" style="background:radial-gradient(circle at 50% 40%,#1d9e9860,transparent 65%),linear-gradient(135deg,#142c37,#101725)"><div class="preview-icon" style="color:#80e7d8">▦</div></div><div class="project-body"><h3>Management System</h3><p>Концепция панели управления рабочими процессами и данными.</p><div class="project-meta"><span>SOFTWARE</span><span>↗ CONCEPT</span></div></div></article>
 <article class="project reveal" data-type="web"><div class="project-preview" style="background:radial-gradient(circle at 50% 40%,#bb8b4e55,transparent 65%),linear-gradient(135deg,#34271e,#101725)"><div class="preview-icon" style="color:#f1c48b">◫</div></div><div class="project-body"><h3>Developer Dashboard</h3><p>Интерфейс аналитики с виджетами, графиками и настройками.</p><div class="project-meta"><span>WEB APP</span><span>↗ CONCEPT</span></div></div></article>
 </div><p class="muted" style="font-size:11px;margin-top:17px"></p></div></section>
+
+<section id="pricing"><div class="wrap">
+<div class="section-head reveal"><div><div class="eyebrow">03 / ТАРИФЫ</div><h2>Понятные цены.<br><span class="gradient">Чистый код.</span></h2></div><p>Выбери подходящий пакет — от небольшого решения до полного доступа.</p></div>
+<div class="pricing-grid">
+<article class="price-card reveal"><div class="price-code">01 / PHOTO_RENDER</div><h3>Pixel Page</h3><div class="price-value">150 ₽</div><p>Небольшая веб-страница с базовой структурой.</p></article>
+<article class="price-card reveal"><div class="price-code">02 / PRIVATE_DATA</div><h3>UI Component</h3><div class="price-value">200 ₽</div><p>Отдельный интерфейсный блок для сайта.</p></article>
+<article class="price-card reveal"><div class="price-code">03 / BASIC_BUILD</div><h3>Landing Page</h3><div class="price-value">375 ₽</div><p>Одностраничный сайт с основными секциями.</p></article>
+<article class="price-card reveal"><div class="price-code">04 / PIXEL_PACK</div><h3>Responsive Layout</h3><div class="price-value">445 ₽</div><p>Адаптация страницы под мобильные и desktop-экраны.</p></article>
+<article class="price-card reveal"><div class="price-code">05 / PREMIUM_DEV</div><h3>Premium Web Page</h3><div class="price-value">500 ₽</div><p>Страница с расширенным дизайном и дополнительными элементами.</p></article>
+<article class="price-card reveal"><div class="price-code">06 / EXTENDED_CODE</div><h3>Multi-Page Website</h3><div class="price-value">555 ₽</div><p>Комплект из нескольких страниц в едином стиле.</p></article>
+<article class="price-card reveal"><div class="price-code">07 / LIVE_DEBUG</div><h3>Website Optimization</h3><div class="price-value">585 ₽</div><p>Работа над улучшением структуры и производительности сайта.</p></article>
+<article class="price-card reveal"><div class="price-code">08 / FULL_ACCESS</div><h3>Full Website</h3><div class="price-value">650 ₽</div><p>Комплексная разработка сайта с несколькими разделами.</p></article>
+</div>
+<div class="pricing-note reveal"><strong>Бонус:</strong> при заказе от 1000 ₽ — дополнительный подарок.<br><strong>Оплата происходит через сайт.</strong></div>
+</div></section>
+
 <section id="experience"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">05 / ПУТЬ</div><h2>Опыт, развитие<br>и движение вперёд.</h2></div><p>Практика, обучение и постоянное совершенствование — важная часть моей работы.</p></div><div class="timeline">
 <div class="timeline-item reveal"><div class="timeline-date">10+ YEARS</div><div><h3>Практический опыт в IT</h3><p>Разработка сайтов и программного обеспечения, решение технических задач и работа над цифровыми проектами.</p></div></div>
 <div class="timeline-item reveal"><div class="timeline-date">CURRENTLY</div><div><h3>Обучение в техникуме</h3><p>Продолжаю образование, углубляю технические знания и осваиваю новые подходы к разработке.</p></div></div>
